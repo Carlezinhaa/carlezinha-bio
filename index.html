@@ -664,6 +664,31 @@
       .drawer-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
       .drawer.open .drawer-panel { grid-template-rows: 1fr; }
       .drawer-inner { overflow: hidden; min-height: 0; }
+      /* Gaveta dos pilotos: os dois cards de rádio dentro dela */
+      .drawer-links { display: grid; gap: 12px; padding: 4px 16px 18px; }
+      .pilot-fan { position: relative; flex: 0 0 auto; width: 92px; height: 72px; }
+      .pilot-fan i {
+        position: absolute; width: 66px; padding: 7px 4px;
+        border-radius: 10px; text-align: center;
+        font-style: normal; font-weight: 800; font-size: 11px;
+        line-height: 1.2; letter-spacing: .04em;
+        box-shadow: 0 8px 16px rgba(2, 22, 56, .45);
+      }
+      .pilot-fan i:first-child {
+        left: 0; top: 4px; transform: rotate(-6deg); z-index: 1;
+        color: #eaf4ff; background: linear-gradient(140deg, #2e7cb8, #0e4a8a);
+        border: 1px solid rgba(190, 225, 255, .65);
+      }
+      .pilot-fan i:last-child {
+        right: 0; bottom: 4px; transform: rotate(5deg); z-index: 2;
+        color: #7c1d47; background: linear-gradient(140deg, #ffe9f2, #f7a8b8);
+        border: 1px solid rgba(255, 211, 228, .9);
+      }
+      @media (max-width: 430px) {
+        .pilot-fan { width: 82px; }
+        .pilot-fan i { width: 60px; font-size: 10.5px; }
+        .drawer-links { padding-left: 12px; padding-right: 12px; }
+      }
       .shelf {
         display: grid; grid-template-columns: repeat(2, 1fr);
         gap: 26px 16px; padding: 10px 22px 26px;
@@ -1393,17 +1418,34 @@
 
       <section aria-labelledby="contrate">
         <h2 class="section-title" id="contrate">Cᴏɴᴛʀᴀᴛᴇ-ᴍᴇ</h2>
-        <div class="links">
-          <a class="link" href="https://carles-radialista.netlify.app" target="_blank" rel="noopener">
-            <span class="onair-wrap" aria-hidden="true">
-              <span class="onair-sign">
-                <span class="onair-top"><span class="onair-dot"></span><span class="onair-text">NO AR</span></span>
-                <span class="onair-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="drawer open">
+          <button class="drawer-head" type="button" aria-expanded="true">
+            <span class="pilot-fan" aria-hidden="true"><i>Amanhecer<br />FM</i><i>Mix<br />106,3 FM</i></span>
+            <span class="drawer-title"><strong>Pilotos de Rádio</strong><span>Amanhecer FM e Rádio Mix — toque para fechar</span></span>
+            <span class="drawer-chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="drawer-panel"><div class="drawer-inner"><div class="drawer-links">
+            <a class="link" href="https://carles-radialista.netlify.app" target="_blank" rel="noopener">
+              <span class="onair-wrap" aria-hidden="true">
+                <span class="onair-sign">
+                  <span class="onair-top"><span class="onair-dot"></span><span class="onair-text">NO AR</span></span>
+                  <span class="onair-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </span>
               </span>
-            </span>
-            <span class="txt">Piloto — Amanhecer FM<span class="sub">Programa Machuca Saudade</span></span>
-            <span class="arrow" aria-hidden="true">›</span>
-          </a>
+              <span class="txt">Piloto — Amanhecer FM<span class="sub">Programa Machuca Saudade</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+            <a class="link" href="https://carlezinha-escritora.github.io/portfolio-carles-radio-mix/" target="_blank" rel="noopener">
+              <span class="onair-wrap" aria-hidden="true">
+                <span class="onair-sign">
+                  <span class="onair-top"><span class="onair-dot"></span><span class="onair-text">MIX</span></span>
+                  <span class="onair-bars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                </span>
+              </span>
+              <span class="txt">Piloto — Rádio Mix 106,3 FM<span class="sub">Programa No Break</span></span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </a>
+          </div></div></div>
         </div>
       </section>
 
